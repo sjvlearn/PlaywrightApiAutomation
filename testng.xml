@@ -1,0 +1,13 @@
+<suite name="Regression Suite" parallel="classes" thread-count="4">
+    <test name="Regression Testing Suite">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+
+        <packages>
+            <package name="com.playwrite.test.tests"/>
+        </packages>
+    </test>
+</suite>

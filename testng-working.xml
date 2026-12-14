@@ -1,0 +1,17 @@
+<suite name="Regression Suite" parallel="methods" thread-count="4">
+    <test name="Login Tests">
+        <classes>
+            <class name="com.playwrite.test.tests.PostGoProAPITest" />
+            <class name="com.playwrite.test.tests.GetGorestApiTest" />
+        </classes>
+    </test>
+    <!--    <test>-->
+    <!--        <classes>-->
+    <!--            <class>-->
+    <!--                <methods>-->
+    <!--                    -->
+    <!--                </methods>-->
+    <!--            </class>-->
+    <!--        </classes>-->
+    <!--    </test>-->
+</suite>

@@ -1,0 +1,22 @@
+<suite name="API Smoke Suite" parallel="methods" thread-count="1">
+    <test name="Smoke Testing Suite">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+
+        <packages>
+            <package name="com.playwrite.test.tests"/>
+        </packages>
+    </test>
+    <!--    <test>-->
+    <!--        <classes>-->
+    <!--            <class>-->
+    <!--                <methods>-->
+    <!--                    -->
+    <!--                </methods>-->
+    <!--            </class>-->
+    <!--        </classes>-->
+    <!--    </test>-->
+</suite>

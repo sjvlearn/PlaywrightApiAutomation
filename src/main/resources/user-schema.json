@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User Response Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "created_at",
+    "email",
+    "id",
+    "name",
+    "read_only",
+    "status",
+    "updated_at"
+  ],
+  "properties": {
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string"
+    },
+    "read_only": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
