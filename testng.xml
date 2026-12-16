@@ -1,4 +1,8 @@
-<suite name="Regression Suite" parallel="classes" thread-count="4">
+<suite name="Regression Suite" parallel="classes" thread-count="5">
+<!--    <listeners>-->
+<!--        <listener class-name=-->
+<!--                          "com.playwrite.test.listeners.HealingListener"/>-->
+<!--    </listeners>-->
     <test name="Regression Testing Suite">
         <groups>
             <run>

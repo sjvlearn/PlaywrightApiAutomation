@@ -7,11 +7,10 @@ import com.microsoft.playwright.APIRequest;
 import com.microsoft.playwright.APIRequestContext;
 import com.microsoft.playwright.Playwright;
 import com.playwrite.test.config.ExtentManager;
+import com.playwrite.test.service.AIHealingService;
+import com.playwrite.test.util.*;
 import org.testng.ITestResult;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.*;
 
 
 import java.lang.reflect.Method;
@@ -26,6 +25,13 @@ public class BaseTest {
     protected Faker faker;
     protected ExtentReports extent;
     protected ExtentTest test;
+    protected HealingManager healingManager;
+
+
+    @BeforeClass
+    public void beforeClass(){
+        healingManager = HealingManagerFactory.getInstance();
+    }
 
     @BeforeMethod(alwaysRun = true)
     public void beforeMethod(Method method) {
@@ -42,22 +48,21 @@ public class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void teardown(ITestResult result) {
-        try {
-
-            if (result.isSuccess()) {
-                test.pass("Test Passed!!");
-            } else if (result.getStatus() == ITestResult.SKIP) {
-                test.skip("Test Skipped!!");
+        System.out.println("in teardown method");
+        if (result.getAttribute("retryStatus") != null && result.getAttribute("retryStatus").equals("RETRIED")) {
+            test.info("TEST CASE BEING RETRIED");
+        }
+        if (result.isSuccess()) {
+            test.pass("Test Passed!!");
+        } else if (result.getStatus() == ITestResult.SKIP) {
+            test.skip("Test Skipped!!");
+        } else {
+            Throwable error = result.getThrowable();
+            if (error instanceof AssertionError) {
+                test.fail("Test Failed :: " + error.getMessage());
             } else {
-                Throwable error = result.getThrowable();
-                if (error instanceof AssertionError) {
-                    test.fail("Test Failed :: " + error.getMessage());
-                } else {
-                    test.fail("Test Failed :: " + (error == null ? "Unknown Error" : error.getMessage()));
-                }
+                test.fail("Test Failed :: " + (error == null ? "Unknown Error" : error.getMessage()));
             }
-        } catch (Exception e) {
-
         }
         extent.flush();
         apiRequestContext.dispose();
@@ -66,7 +71,6 @@ public class BaseTest {
 
     @AfterSuite
     public void afterSuite() {
-//        extent.flush();
         System.out.println(this.getClass().getSimpleName() + "::"+ Thread.currentThread().threadId());
     }
 }

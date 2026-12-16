@@ -32,6 +32,7 @@ public class PostGoProAPIDataProviderExcel extends BaseTest {
     @Test(groups = {"regression"}, dataProvider = "userData")
     public void createUserUsingDataProviderExcel(String email, String name) throws IOException {
         CreateUserRequestDto createUserRequestDto = new CreateUserRequestDto(email, name);
+        createUserRequestDto.setEmail(System.currentTimeMillis() +Thread.currentThread().threadId() +  createUserRequestDto.getEmail());
         test.info("Request :: " + createUserRequestDto);
         System.out.println("-------print request dto---------");
         System.out.println("Request DTO :: " + createUserRequestDto);

@@ -9,8 +9,10 @@ public class RetryAnalyzer implements IRetryAnalyzer {
 
     @Override
     public boolean retry(ITestResult result) {
+        System.out.println("Status :: " + result.getStatus());
         if (!result.isSuccess() && retryCount < MAX_RETRIES && result.getStatus() != ITestResult.SKIP) {
             retryCount++;
+            result.setAttribute("retryStatus", "RETRIED");
             return true; // Tells TestNG to re-run the test
         }
         return false;

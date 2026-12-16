@@ -1,4 +1,8 @@
 <suite name="API Smoke Suite" parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name=
+                          "com.playwrite.test.listeners.HealingListener"/>
+    </listeners>
     <test name="Smoke Testing Suite">
         <groups>
             <run>

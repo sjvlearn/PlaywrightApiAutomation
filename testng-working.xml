@@ -1,4 +1,8 @@
 <suite name="Regression Suite" parallel="methods" thread-count="4">
+    <listeners>
+        <listener class-name=
+                          "com.playwrite.test.listeners.HealingListener"/>
+    </listeners>
     <test name="Login Tests">
         <classes>
             <class name="com.playwrite.test.tests.PostGoProAPITest" />
